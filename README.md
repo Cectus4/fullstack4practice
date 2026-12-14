@@ -45,3 +45,12 @@ npm run dev
 ## Самостоятельные доработки
 
 Корзина с изменением количества, подсчётом суммы и сохранением в localStorage, переход в заявку с выбранным товаром, повторная загрузка данных и адаптивная сетка.
+
+## GitHub Pages
+
+В настройках репозитория откройте **Settings → Pages → Source → GitHub Actions**. После отправки папок работ и файла `.github/workflows/pages.yml` в ветку `main` запустится публикация.
+
+- [КР №4 на GitHub Pages](https://cectus4.github.io/Fullstack3Practice/kr4-js-shop/)
+- [КР №5 на GitHub Pages](https://cectus4.github.io/Fullstack3Practice/kr5-react-shop/)
+
+При локальном запуске работают адреса вида `/catalog/1`. На GitHub Pages маршрут записывается после `#`, поэтому прямые ссылки работают и после перезагрузки.
