@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Страница оформления онлайн-заказа в учебном интернет-магазине ShopProject."
+    />
+    <meta name="theme-color" content="#2563eb" />
+    <title>Корзина — ShopProject</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232563eb'/%3E%3C/svg%3E"
+    />
+    <!-- style.css — базовые стили, responsive.css — адаптивные (подключается ПОСЛЕ style.css) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/shop.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span class="site-nav__toggle-text">Меню</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">Товар</a>
+            </li>
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link site-nav__link--active"
+                href="order.html"
+               
+                >Оформить заказ</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+          </ul>
+        <a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container section" tabindex="-1"><h1>Корзина</h1><p id="cart-empty">Корзина пуста.</p><ul id="cart-items"></ul><p id="cart-total" role="status"></p><a class="button button--primary" href="order.html">Оформить заявку</a> <a href="catalog.html">В каталог</a></main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>&copy; 2026 Учебный интернет-магазин «ShopProject».</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      </div>
+    </footer>
+
+    <a class="scroll-top-btn" href="#top" aria-label="Наверх">↑</a>
+  </body>
+</html>

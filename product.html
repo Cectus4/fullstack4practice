@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Подробная карточка товара учебного интернет-магазина ShopProject: описание, таблица характеристик и быстрый заказ."
+    />
+    <meta name="theme-color" content="#2563eb" />
+    <title>Карточка товара — ShopProject</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232563eb'/%3E%3C/svg%3E"
+    />
+    <!-- style.css — базовые стили, responsive.css — адаптивные (подключается ПОСЛЕ style.css) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/shop.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span class="site-nav__toggle-text">Меню</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link site-nav__link--active"
+                href="product.html"
+                aria-current="page"
+                >Товар</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Оформить заказ</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+          </ul>
+        <a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+        <span class="breadcrumbs__current" id="product-crumb">Орущий чел</span>
+      </nav>
+
+      <article class="product-detail">
+        <div class="product-detail__card product-card product-card--discount">
+          <span class="product-card__badge" id="product-badge">Хит</span>
+          <!-- Responsive images: <picture> с AVIF → WebP → JPEG,
+               три ширины через srcset/sizes. js/main.js подставляет
+               нужный товар по параметру ?id= -->
+          <picture class="product-detail__picture" id="product-picture">
+            <source
+              type="image/avif"
+              data-format="avif"
+              srcset="
+                images/products/product-1-480.avif 480w,
+                images/products/product-1-640.avif 640w,
+                images/products/product-1-960.avif 960w
+              "
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+            <source
+              type="image/webp"
+              data-format="webp"
+              srcset="
+                images/products/product-1-480.webp 480w,
+                images/products/product-1-640.webp 640w,
+                images/products/product-1-960.webp 960w
+              "
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+            <img
+              class="product-card__image"
+              id="product-image"
+              src="images/products/product-1-640.jpg"
+              srcset="
+                images/products/product-1-480.jpg 480w,
+                images/products/product-1-640.jpg 640w,
+                images/products/product-1-960.jpg 960w
+              "
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              width="640"
+              height="640"
+              alt="Орущий чел — учебный товар: жёлтый мультяшный персонаж в камуфляжной каске"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <h1 class="product-card__title" id="product-title">Орущий чел</h1>
+          <p class="product-card__description" id="product-description">
+            Громкий товар для громких покупок. Орущий чел — идеальный выбор для
+            тех, кто хочет выразить свои эмоции максимально громко.
+          </p>
+          <p class="product-card__price" id="product-price">Цена: 2 руб.</p>
+          <div class="product-detail__actions">
+            <a
+              class="button button--primary"
+              id="product-order-link"
+              href="order.html?id=1"
+              >Перейти к оформлению</a
+            >
+            <button
+              class="button button--secondary product-card__button"
+              id="product-order-button"
+              type="button"
+              data-product="Орущий чел"
+            >
+              Быстрый заказ
+            </button>
+          </div>
+        </div>
+
+        <section class="section" aria-labelledby="product-specs-title">
+          <h2 class="section__title" id="product-specs-title">
+            Технические характеристики
+          </h2>
+          <!-- На мобильных таблица превращается в карточки (responsive.css),
+               на планшете и десктопе при нехватке ширины прокручивается
+               только .table-wrapper, а не вся страница -->
+          <div class="table-wrapper">
+            <table class="product-table">
+              <caption class="product-table__caption">
+                Сводная таблица параметров товара
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Параметр</th>
+                  <th scope="col">Значение</th>
+                </tr>
+              </thead>
+              <tbody id="product-specs">
+                <tr>
+                  <th scope="row">Категория</th>
+                  <td>Учебные товары</td>
+                </tr>
+                <tr>
+                  <th scope="row">Артикул</th>
+                  <td>SP-HIT-0001</td>
+                </tr>
+                <tr>
+                  <th scope="row">Вес</th>
+                  <td>1 кг</td>
+                </tr>
+                <tr>
+                  <th scope="row">Гарантия</th>
+                  <td>12 месяцев</td>
+                </tr>
+                <tr>
+                  <th scope="row">Наличие</th>
+                  <td>В наличии на складе</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>&copy; 2026 Учебный интернет-магазин «ShopProject».</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      </div>
+    </footer>
+
+    <a class="scroll-top-btn" href="#top" aria-label="Наверх">↑</a>
+
+    <dialog
+      class="order-dialog"
+      id="order-dialog"
+      aria-labelledby="order-dialog-title"
+      aria-describedby="order-dialog-description"
+    >
+      <div class="order-dialog__header">
+        <h2 class="order-dialog__title" id="order-dialog-title">
+          Оформление заявки
+        </h2>
+        <button
+          class="order-dialog__close"
+          type="button"
+          id="close-order-dialog"
+          aria-label="Закрыть окно заявки"
+        >
+          ×
+        </button>
+      </div>
+      <p class="section__text" id="order-dialog-description">
+        Заполните контактные данные — мы свяжемся с вами для подтверждения
+        заказа. Поля, отмеченные звёздочкой, обязательны.
+      </p>
+      <form
+        class="order-form"
+        id="order-form"
+        action="#"
+        method="post"
+        novalidate
+        data-validate
+      >
+        <input id="selected-product" name="selected-product" type="hidden" />
+        <p class="order-form__selected" id="selected-product-text" hidden>
+          Товар: <strong></strong>
+        </p>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-name">Имя *</label>
+          <input
+            class="order-form__input"
+            id="order-name"
+            name="name"
+            type="text"
+            placeholder="Введите ваше имя"
+            minlength="2"
+            autocomplete="given-name"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-email">E-mail *</label>
+          <input
+            class="order-form__input"
+            id="order-email"
+            name="email"
+            type="email"
+            placeholder="example@mail.ru"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-phone">Телефон *</label>
+          <input
+            class="order-form__input"
+            id="order-phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            placeholder="+7 (900) 000-00-00"
+            pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
+            autocomplete="tel"
+            aria-describedby="order-phone-help"
+            required
+          />
+          <small class="order-form__help" id="order-phone-help"
+            >Формат: +7 (900) 000-00-00</small
+          >
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-date">Дата связи</label>
+          <input
+            class="order-form__input"
+            id="order-date"
+            name="date"
+            type="date"
+          />
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-topic">Тема заявки *</label>
+          <select
+            class="order-form__select"
+            id="order-topic"
+            name="topic"
+            required
+          >
+            <option value="">Выберите тему</option>
+            <option value="product" selected>Заказ товара</option>
+            <option value="consultation">Консультация</option>
+            <option value="delivery">Доставка</option>
+          </select>
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-comment">Комментарий</label>
+          <textarea
+            class="order-form__textarea"
+            id="order-comment"
+            name="comment"
+            rows="3"
+            placeholder="Укажите дополнительную информацию"
+          ></textarea>
+        </div>
+
+        <div class="order-form__field order-form__field--checkbox">
+          <label class="order-form__checkbox-label">
+            <input
+              class="order-form__checkbox"
+              id="order-agreement"
+              name="agreement"
+              type="checkbox"
+              required
+            />
+            Я согласен на обработку персональных данных *
+          </label>
+        </div>
+
+        <div class="order-form__actions">
+          <button class="button button--primary" type="submit">
+            Отправить заявку
+          </button>
+          <button
+            class="button button--secondary"
+            type="button"
+            id="cancel-order-dialog"
+          >
+            Отмена
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>
+      Форма успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.
+    </p>
+  </body>
+</html>

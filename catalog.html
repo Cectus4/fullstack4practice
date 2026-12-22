@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Каталог учебного интернет-магазина ShopProject: фильтры по категории и цене, сортировка, сетка карточек товаров."
+    />
+    <meta name="theme-color" content="#2563eb" />
+    <title>Каталог товаров — ShopProject</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232563eb'/%3E%3C/svg%3E"
+    />
+    <!-- style.css — базовые стили, responsive.css — адаптивные (подключается ПОСЛЕ style.css) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/shop.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span class="site-nav__toggle-text">Меню</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link site-nav__link--active"
+                href="catalog.html"
+                aria-current="page"
+                >Каталог</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">Товар</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Оформить заказ</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+          </ul>
+        <a class="site-nav__link" href="cart.html">Корзина (<span data-cart-count>0</span>)</a></nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a>
+        <span class="breadcrumbs__current">Каталог</span>
+      </nav>
+
+      <section class="section">
+        <h1 class="section__title">Каталог товаров</h1>
+        <p class="section__text">
+          На этой странице представлен каталог учебного магазина: фильтры по
+          категории и цене, сортировка и сетка карточек товаров. На мобильном
+          экране фильтры спрятаны за кнопку «Фильтры», на десктопе расположены
+          в липком сайдбаре слева.
+        </p>
+      </section>
+
+      <section class="catalog-layout">
+        <aside
+          class="catalog-filters"
+          id="catalog-filters"
+          aria-labelledby="catalog-filters-title"
+        >
+          <div class="catalog-filters__header">
+            <h2 class="catalog-filters__title" id="catalog-filters-title">
+              Фильтры
+            </h2>
+          </div>
+
+          <form class="filters-form" id="catalog-filters-form" action="#">
+            <label class="filters-form__label" for="catalog-search">Поиск по названию</label>
+            <input id="catalog-search" class="filters-form__input" type="search">
+            <fieldset class="filters-form__group">
+              <legend class="filters-form__legend">Категория</legend>
+              <label class="filters-form__label">
+                <input
+                  type="radio"
+                  name="category"
+                  value="all"
+                  checked
+                />
+                Все товары
+              </label>
+              <label class="filters-form__label">
+                <input type="radio" name="category" value="hit" />
+                Хиты
+              </label>
+              <label class="filters-form__label">
+                <input type="radio" name="category" value="new" />
+                Новинки
+              </label>
+              <label class="filters-form__label"><input type="radio" name="category" value="featured"> Выбор редакции</label>
+            </fieldset>
+
+            <fieldset class="filters-form__group">
+              <legend class="filters-form__legend">Цена</legend>
+              <label class="filters-form__label" for="price-from">От, руб.</label>
+              <input
+                class="filters-form__input"
+                id="price-from"
+                name="price-from"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                placeholder="0"
+              />
+              <label class="filters-form__label" for="price-to">До, руб.</label>
+              <input
+                class="filters-form__input"
+                id="price-to"
+                name="price-to"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1"
+                placeholder="1000"
+              />
+            </fieldset>
+
+            <div class="filters-form__actions">
+              <button class="button button--primary" type="submit">
+                Применить
+              </button>
+              <button class="button button--secondary" type="reset">
+                Сбросить
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Панель над списком: кнопка «Фильтры» (мобильные), счётчик
+             результатов (aria-live) и сортировка. На мобильных расположена
+             над фильтрами, на десктопе — над сеткой в правой колонке -->
+      <div class="catalog-toolbar">
+          <button
+            class="catalog-filters__toggle"
+            id="catalog-filters-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="catalog-filters"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 6h16M7 12h10M10 18h4" />
+            </svg>
+            Фильтры
+          </button>
+          <p class="catalog-results" id="catalog-results" role="status">
+            Показано 3 товара
+          </p>
+          <div class="catalog-sort">
+            <label class="catalog-sort__label" for="catalog-sort"
+              >Сортировка</label
+            >
+            <select class="catalog-sort__select" id="catalog-sort" name="sort">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="name-asc">По названию</option>
+            </select>
+          </div>
+      </div>
+
+        <section class="catalog-products" aria-labelledby="catalog-products-title">
+          <h2 class="catalog-products__title visually-hidden" id="catalog-products-title">
+            Список товаров
+          </h2>
+
+          <div class="products-grid" id="catalog-grid"></div>
+
+          <p class="catalog-products__empty" id="catalog-empty" hidden>
+            По выбранным фильтрам товары не найдены. Измените категорию или
+            диапазон цены.
+          </p>
+        </section>
+      </section>
+
+      <aside class="aside-info" aria-labelledby="catalog-advice-title">
+        <h2 class="aside-info__title" id="catalog-advice-title">
+          Подбор товара
+        </h2>
+        <p class="aside-info__text">
+          Не можете выбрать? Оставьте заявку с темой «Консультация» — менеджер
+          поможет подобрать товар под задачу и бюджет.
+        </p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>&copy; 2026 Учебный интернет-магазин «ShopProject».</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+      </div>
+    </footer>
+
+    <a class="scroll-top-btn" href="#top" aria-label="Наверх">↑</a>
+
+    <dialog
+      class="order-dialog"
+      id="order-dialog"
+      aria-labelledby="order-dialog-title"
+      aria-describedby="order-dialog-description"
+    >
+      <div class="order-dialog__header">
+        <h2 class="order-dialog__title" id="order-dialog-title">
+          Оформление заявки
+        </h2>
+        <button
+          class="order-dialog__close"
+          type="button"
+          id="close-order-dialog"
+          aria-label="Закрыть окно заявки"
+        >
+          ×
+        </button>
+      </div>
+      <p class="section__text" id="order-dialog-description">
+        Заполните контактные данные — мы свяжемся с вами для подтверждения
+        заказа. Поля, отмеченные звёздочкой, обязательны.
+      </p>
+      <form
+        class="order-form"
+        id="order-form"
+        action="#"
+        method="post"
+        novalidate
+        data-validate
+      >
+        <input id="selected-product" name="selected-product" type="hidden" />
+        <p class="order-form__selected" id="selected-product-text" hidden>
+          Товар: <strong></strong>
+        </p>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-name">Имя *</label>
+          <input
+            class="order-form__input"
+            id="order-name"
+            name="name"
+            type="text"
+            placeholder="Введите ваше имя"
+            minlength="2"
+            autocomplete="given-name"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-email">E-mail *</label>
+          <input
+            class="order-form__input"
+            id="order-email"
+            name="email"
+            type="email"
+            placeholder="example@mail.ru"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-phone">Телефон *</label>
+          <input
+            class="order-form__input"
+            id="order-phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            placeholder="+7 (900) 000-00-00"
+            pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
+            autocomplete="tel"
+            aria-describedby="order-phone-help"
+            required
+          />
+          <small class="order-form__help" id="order-phone-help"
+            >Формат: +7 (900) 000-00-00</small
+          >
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-date">Дата связи</label>
+          <input
+            class="order-form__input"
+            id="order-date"
+            name="date"
+            type="date"
+          />
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-topic">Тема заявки *</label>
+          <select
+            class="order-form__select"
+            id="order-topic"
+            name="topic"
+            required
+          >
+            <option value="">Выберите тему</option>
+            <option value="product" selected>Заказ товара</option>
+            <option value="consultation">Консультация</option>
+            <option value="delivery">Доставка</option>
+          </select>
+        </div>
+
+        <div class="order-form__field">
+          <label class="order-form__label" for="order-comment">Комментарий</label>
+          <textarea
+            class="order-form__textarea"
+            id="order-comment"
+            name="comment"
+            rows="3"
+            placeholder="Укажите дополнительную информацию"
+          ></textarea>
+        </div>
+
+        <div class="order-form__field order-form__field--checkbox">
+          <label class="order-form__checkbox-label">
+            <input
+              class="order-form__checkbox"
+              id="order-agreement"
+              name="agreement"
+              type="checkbox"
+              required
+            />
+            Я согласен на обработку персональных данных *
+          </label>
+        </div>
+
+        <div class="order-form__actions">
+          <button class="button button--primary" type="submit">
+            Отправить заявку
+          </button>
+          <button
+            class="button button--secondary"
+            type="button"
+            id="cancel-order-dialog"
+          >
+            Отмена
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>
+      Форма успешно отправлена! Наш менеджер свяжется с вами в ближайшее время.
+    </p>
+  </body>
+</html>
